@@ -3,12 +3,19 @@
 namespace App\Http\Controllers;
 
 use App\Models\Product;
+use Illuminate\View\View;
 
 class ProductController extends Controller
 {
-    public function index()
+    /**
+     * Display the list of products.
+     */
+    public function index(): View
     {
         $products = Product::all();
-        return view('admin.products', compact('products'));
+
+        return view('admin.products', [
+            'products' => $products,
+        ]);
     }
 }

@@ -3,12 +3,19 @@
 namespace App\Http\Controllers;
 
 use App\Models\Transaction;
+use Illuminate\View\View;
 
 class TransactionController extends Controller
 {
-    public function index()
+    /**
+     * Display the list of transactions with their users.
+     */
+    public function index(): View
     {
         $transactions = Transaction::with('user')->get();
-        return view('transactions.index', compact('transactions'));
+
+        return view('transactions.index', [
+            'transactions' => $transactions,
+        ]);
     }
 }
